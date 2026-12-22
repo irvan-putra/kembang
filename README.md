@@ -4,6 +4,8 @@ AI-written issue-to-PR scaffold. The current workflow formats a placeholder resp
 
 ## How it Works
 
+The issue title is passed through the environment and never interpolated into a command so it remains data, as explained in [the Kaji note](https://vanipy.com/kaji/pull-request-target/).
+
 1. Create a new issue in this repository
 2. GitHub Actions will automatically:
    - Format a placeholder response from the issue number
