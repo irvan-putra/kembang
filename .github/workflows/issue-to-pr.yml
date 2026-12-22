@@ -62,6 +62,13 @@ jobs:
         # commit and push above it force-pushed the branch to main and opened no pull request
         # (run of 22 December 2026 on issue #3). This opens the pull request for the branch the
         # steps above already pushed.
+        #
+        # This step needs the repository setting Settings > Actions > General > Workflow
+        # permissions > "Allow GitHub Actions to create and approve pull requests". It is off on
+        # this repository on purpose (Irvan, 22 December 2026): the workflow has never called an
+        # AI service, so the write path stays inert, and this step stops with "GitHub Actions is
+        # not permitted to create or approve pull requests" instead of opening a pull request.
+        # Turning that setting on is the one change that would make the step succeed.
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
