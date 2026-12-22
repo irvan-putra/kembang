@@ -57,12 +57,24 @@ jobs:
           git push origin HEAD
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v5
-        with:
-          title: "AI Response to Issue #${{ github.event.issue.number }}"
-          body: |
-            This PR was automatically generated in response to #${{ github.event.issue.number }}
-
-            Original issue: ${{ github.event.issue.title }}
-          branch: ai-response/issue-${{ github.event.issue.number }}
-          base: main
+        # gh pr create, not peter-evans/create-pull-request: that action resets the branch it is
+        # given back to the base when the commit is already pushed, so with this workflow's own
+        # commit and push above it force-pushed the branch to main and opened no pull request
+        # (run of 22 December 2026 on issue #3). This opens the pull request for the branch the
+        # steps above already pushed.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          BRANCH_NAME: ai-response/issue-${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'This PR was automatically generated in response to #%s\n\n' "$ISSUE_NUMBER"
+            printf 'Original issue: %s\n' "$ISSUE_TITLE"
+          } > "$RUNNER_TEMP/pr-body.md"
+          gh pr create \
+            --base main \
+            --head "$BRANCH_NAME" \
+            --title "AI Response to Issue #${ISSUE_NUMBER}" \
+            --body-file "$RUNNER_TEMP/pr-body.md"
