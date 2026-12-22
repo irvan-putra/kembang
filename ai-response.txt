@@ -1,0 +1,1 @@
+Processed issue #4: Security test, closing after the check: $(echo PWNED) and `echo TICKED`
