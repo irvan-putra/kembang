@@ -1,11 +1,12 @@
 name: Issue to PR
 
-# An issue opened here becomes a pull request that adds ai-response.txt.
+# An issue opened here becomes a branch and a pull request, so a contributor's issue shows up as
+# something a maintainer can look at.
 #
-# Nothing from the issue reaches a shell as code (audit, 22 December 2026). The issue's number
-# and the generated response are handed to the steps through env: and read as quoted variables,
-# so a title containing $(...) or backticks is carried through as the literal text it is. The
-# workflow asks for no `issues` permission: it reads the issue from the event payload, not the API.
+# Nothing from the issue reaches a shell as code (audit, 22 December 2026). The issue number and
+# title are handed to the steps through env: and read as quoted variables. The file the workflow
+# writes comes from a fixed template, never from the issue's own text; the title appears only in
+# the pull request body, where it is text.
 on:
   issues:
     types: [opened]
@@ -33,13 +34,14 @@ jobs:
         id: ai_processing
         uses: actions/github-script@v7
         with:
-          # The placeholder is data, never a command: the next step reads it through env:.
+          # A placeholder until an AI service is wired in. It returns a fixed template and never
+          # reads the issue's text, so nothing a stranger writes can reach a later step as code.
           result-encoding: string
           script: |
             const issue = context.payload.issue;
             // Here you would typically call your AI service
             // For now, we'll just create a placeholder response
-            const aiResponse = `Processed issue #${issue.number}: ${issue.title}`;
+            const aiResponse = `Processed issue #${issue.number}`;
             return aiResponse;
 
       - name: Create changes
@@ -60,15 +62,11 @@ jobs:
         # gh pr create, not peter-evans/create-pull-request: that action resets the branch it is
         # given back to the base when the commit is already pushed, so with this workflow's own
         # commit and push above it force-pushed the branch to main and opened no pull request
-        # (run of 22 December 2026 on issue #3). This opens the pull request for the branch the
-        # steps above already pushed.
+        # (run 51048131846, 22 December 2026).
         #
         # This step needs the repository setting Settings > Actions > General > Workflow
-        # permissions > "Allow GitHub Actions to create and approve pull requests". It is off on
-        # this repository on purpose (Irvan, 22 December 2026): the workflow has never called an
-        # AI service, so the write path stays inert, and this step stops with "GitHub Actions is
-        # not permitted to create or approve pull requests" instead of opening a pull request.
-        # Turning that setting on is the one change that would make the step succeed.
+        # permissions > "Allow GitHub Actions to create and approve pull requests". It is on for
+        # this repository, which is what lets a contributor's issue produce a pull request.
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}

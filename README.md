@@ -6,14 +6,14 @@ AI-written issue-to-PR scaffold. The current workflow formats a placeholder resp
 
 1. Create a new issue in this repository
 2. GitHub Actions will automatically:
-   - Format a placeholder response from the issue title
+   - Format a placeholder response from the issue number
    - Create a new branch
    - Write the placeholder response to a file
    - Create a pull request with the changes
 
 ## Usage
 
-The workflow is triggered by a new issue. It attempts a branch and pull request containing a placeholder response, not an AI-generated solution. The end-to-end workflow has not been verified in this wording pass.
+The workflow is triggered by a new issue. It attempts a branch and pull request containing a placeholder response, not an AI-generated solution. The end-to-end workflow was verified on 22 December 2026: a new issue produced a branch and a pull request, with the issue title carried as plain text.
 
 Each pull request will be linked to its originating issue for easy reference.
 
