@@ -52,8 +52,12 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s\n' "$AI_RESPONSE" > ai-response.txt
-          git config user.name "GitHub Actions Bot"
-          git config user.email "actions@github.com"
+          # GitHub's own automation identity: a *[bot]* address, which the push
+          # guard and patuh's identity check both accept. The workflow used to
+          # write actions@github.com, an address nobody owns, and that is what
+          # c47f80b on ai-response/issue-7 carries.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add ai-response.txt
           git commit -m "AI response to issue #${ISSUE_NUMBER}"
           git push origin HEAD
