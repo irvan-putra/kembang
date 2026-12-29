@@ -46,5 +46,6 @@ The code and documentation in this repository are AI-written. Irvan confirmed th
 One line per open item, and the line points at the issue that carries it.
 
 - [#1 Testing Github Actions](https://github.com/irvan-putra/kembang/issues/1)
+- **The three questions before the scaffold writes a pull request (idea).** The workflow formats a placeholder today; when it calls a model, [Yoga's three questions](https://vanipy.com/kaji/ai-subset-software-engineering/) are the order to build in: whether the step should be automated at all, what reliable and controllable mean for a pull request an agent opens, and whether the reviewer is better off. Nothing built. [#9](https://github.com/irvan-putra/kembang/issues/9)
 
 Built with AI assistance (Instinct, Microsoft VS Code Copilot and others). Not everything has been reviewed by Irvan.
