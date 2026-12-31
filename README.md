@@ -21,21 +21,9 @@ Each pull request will be linked to its originating issue for easy reference.
 
 ## Technical Details
 
-The automation is handled by GitHub Actions using the following workflow:
-- Triggers on new issue creation
-- Creates a new branch for changes
-- Formats placeholder text without calling an AI service
-- Creates a pull request with the results
+The repository ran a GitHub Actions workflow, `.github/workflows/issue-to-pr.yml`, that fired on every issue opened and answered it with a pull request titled "AI Response to Issue #N". It called no AI service: it wrote a fixed placeholder file from a template and opened the pull request on that, so each issue produced an empty change nobody asked for.
 
-The workflow file can be found in `.github/workflows/issue-to-pr.yml`.
-
-## Note
-
-This is a basic implementation. To make it fully functional, you'll need to:
-
-1. Add your AI service integration (e.g., OpenAI API)
-2. Configure appropriate secrets for API keys
-3. Customize the response processing logic
+It was removed on 31 December 2026 (#15), and the three pull requests it had opened were closed. The issues it answered stay open.
 
 ## Authorship
 
@@ -46,6 +34,6 @@ The code and documentation in this repository are AI-written. Irvan confirmed th
 One line per open item, and the line points at the issue that carries it.
 
 - [#1 Testing Github Actions](https://github.com/irvan-putra/kembang/issues/1)
-- **The three questions before the scaffold writes a pull request (idea).** The workflow formats a placeholder today; when it calls a model, [Yoga's three questions](https://vanipy.com/kaji/ai-subset-software-engineering/) are the order to build in: whether the step should be automated at all, what reliable and controllable mean for a pull request an agent opens, and whether the reviewer is better off. Nothing built. [#9](https://github.com/irvan-putra/kembang/issues/9)
+- **The three questions before the scaffold writes a pull request (idea).** The placeholder workflow that opened a pull request per issue is gone (#15); if anything here writes a pull request again, [Yoga's three questions](https://vanipy.com/kaji/ai-subset-software-engineering/) are the order to build in: whether the step should be automated at all, what reliable and controllable mean for a pull request an agent opens, and whether the reviewer is better off. Nothing built. [#9](https://github.com/irvan-putra/kembang/issues/9)
 
 Built with AI assistance (Instinct, Microsoft VS Code Copilot and others). Not everything has been reviewed by Irvan.
